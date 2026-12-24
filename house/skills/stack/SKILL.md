@@ -45,7 +45,7 @@ If the choice depends on speed, memory or size, build a small throwaway test of 
 
 Say which option you would pick, which need decided it, and what would change your mind. Then stop: the owner chooses.
 
-Explain unfamiliar options in terms they can judge: what everyday work feels like, what goes wrong, what it costs to learn. Compare with something they already know. Go slower for TypeScript and Rust.
+Explain unfamiliar options in terms they can judge: what everyday work feels like, what goes wrong, what it costs to learn. Compare with something they already know.
 
 ## 5. Write it down
 
