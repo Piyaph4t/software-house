@@ -1,0 +1,41 @@
+#!/usr/bin/env -S python3 -I
+# Everything here up to the import of house_lib must run on any Python 3:
+# house_lib does not, and a hook that crashes lets a release go ahead.
+import json
+import sys
+from pathlib import Path
+
+NEEDS = "house needs Python 3.10 or later"
+
+
+def too_old(args):
+    """Answer without house_lib: refuse what names a release or a rollback."""
+    if args[:1] == ["hook"] and args[1:] in (["command"], ["verdict"]):
+        if args[1] == "command":
+            try:
+                event = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace"))
+                command = event["tool_input"]["command"]
+                # Anywhere in the text, so that "cd .house && ./ship" counts too.
+                if isinstance(command, str) and ".house" in command and (
+                        "ship" in command or "rollback" in command):
+                    print(json.dumps({"hookSpecificOutput": {
+                        "hookEventName": "PreToolUse",
+                        "permissionDecision": "deny",
+                        "permissionDecisionReason":
+                            "This machine's Python is too old for the release gate, so this "
+                            "command was not checked. " + NEEDS + "."}}))
+            except Exception:
+                pass
+        return 0
+    print("house: this Python is too old: " + NEEDS, file=sys.stderr)
+    return 1
+
+
+if sys.version_info < (3, 10):
+    sys.exit(too_old(sys.argv[1:]))
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+
+from house_lib.cli import main
+
+sys.exit(main(sys.argv[1:]))

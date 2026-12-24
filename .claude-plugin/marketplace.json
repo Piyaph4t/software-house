@@ -1,0 +1,14 @@
+{
+  "name": "claude-team",
+  "description": "Claude Code plugins for building and shipping software",
+  "owner": {
+    "name": "piyaph4t"
+  },
+  "plugins": [
+    {
+      "name": "house",
+      "source": "./house",
+      "description": "A small software team: one path from idea to live"
+    }
+  ]
+}
